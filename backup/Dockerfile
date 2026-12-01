@@ -1,5 +1,5 @@
 # Backup-Dienst: gleiche Postgres-Version wie die Datenbank, damit pg_dump exakt passt.
-FROM postgres:18.6-alpine3.24
+FROM postgres:19.0-alpine3.24
 
 RUN apk add --no-cache bash age sqlite openssh-client \
  # uid 1000 wie die Apps (node): sqlite3 legt sonst root-eigene -wal/-shm-Dateien an,
