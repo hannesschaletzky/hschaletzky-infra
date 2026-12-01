@@ -335,7 +335,7 @@ services:
   # Die Besuche selbst (ClickHouse), mit den Spar-Einstellungen der offiziellen Vorlage
   plausible-events:
     <<: *gehaertet
-    image: clickhouse/clickhouse-server:24.12-alpine
+    image: clickhouse/clickhouse-server:26.7-alpine
     restart: unless-stopped
     environment:
       CLICKHOUSE_SKIP_USER_SETUP: "1"
