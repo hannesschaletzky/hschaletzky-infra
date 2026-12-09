@@ -57,6 +57,14 @@ services:
     networks: [web]
     mem_limit: 64m
 
+  # Beachvolleyball (privates Projekt, Astro statisch), beach.hschaletzky.com. Repo privat, Image public
+  beachvolleyball:
+    <<: *statisch
+    image: ghcr.io/hannesschaletzky/beachvolleyball:${BEACHVOLLEYBALL_TAG:-latest}
+    restart: unless-stopped
+    networks: [web]
+    mem_limit: 64m
+
   tischlerei:
     <<: *statisch
     image: ghcr.io/hannesschaletzky/tischlerei-mustermann:${TISCHLEREI_TAG:-latest}

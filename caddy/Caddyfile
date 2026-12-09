@@ -168,6 +168,13 @@ www.fraktion-braeune.de {
 	redir https://fraktion-braeune.de{uri} permanent
 }
 
+# Beachvolleyball, Repo beachvolleyball. noindex setzt der Container selbst (deploy/Caddyfile im Repo),
+# bis Einwilligungen für Fotos und Partnernamen geklärt sind. Kein Plausible.
+beach.hschaletzky.com {
+	import standard
+	reverse_proxy beachvolleyball:80
+}
+
 # Preview pro Artikel-Branch: <slug>.preview.hschaletzky.com. deploy.sh legt je Preview eine Datei
 # caddy/previews/<slug>.caddy mit "import preview <slug>" an und lädt Caddy neu. Damit gibt es Zertifikate
 # nur für Previews, die es wirklich gibt (kein On-Demand-TLS, kein Wildcard-Zertifikat nötig).
