@@ -30,14 +30,6 @@
 	}
 }
 
-# Obergrenze für Anfrage-Bodies bei Apps mit offener Schreib-API (ohne Login): Ein einzelner
-# Request kann so nicht die Platte füllen, die sich alle Dienste teilen. Zu groß → 413.
-(kleine_bodies) {
-	request_body {
-		max_size 100KB
-	}
-}
-
 # Plausible nimmt die Besucher-IP aus X-Plausible-IP, vor allen anderen Headern. Den Header darf nur der
 # tzky-Server setzen (tzky-infra: Projekte dort leiten /js/pa-* und /api/event hierher weiter und tragen
 # die echte IP ein). Von allen anderen wird er entfernt, sonst könnte jeder Besucher-IPs vortäuschen.
