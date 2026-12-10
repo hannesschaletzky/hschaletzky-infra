@@ -22,7 +22,6 @@ declare -A rechte=(
   # Preview-Schlüssel als Repo-Secret für alle Branches. Ein Branch-Workflow kommt so nie an "deploy blog".
   [hschaletzky-blog]="deploy:blog"
   [hschaletzky-blog-preview]="preview:* preview-remove:*"
-  [fraktion_braeune]="deploy:fraktion-braeune"
   [tischlerei-mustermann]="deploy:tischlerei deploy:tischlerei-maengel"
   [sv-musterstadt]="deploy:sv-musterstadt"
   [physio-musterfrau]="deploy:physio-musterfrau"
@@ -56,7 +55,7 @@ fi
 exec 9>/tmp/hschaletzky-deploy.lock
 flock -w 600 9
 
-erlaubt=(hschaletzky tischlerei tischlerei-maengel sv-musterstadt physio-musterfrau hschaletzky-pipeline hschaletzky-auth blog fraktion-braeune)
+erlaubt=(hschaletzky tischlerei tischlerei-maengel sv-musterstadt physio-musterfrau hschaletzky-pipeline hschaletzky-auth blog)
 
 # Blog-Previews: statische Dateien unter previews/<slug>, je eine Caddy-Site unter caddy/previews/<slug>.caddy
 # (beides gitignored). Der Slug landet im Caddyfile und im Pfad, daher streng prüfen.

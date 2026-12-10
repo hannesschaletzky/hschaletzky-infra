@@ -38,9 +38,19 @@
 	}
 }
 
+# Plausible nimmt die Besucher-IP aus X-Plausible-IP, vor allen anderen Headern. Den Header darf nur der
+# tzky-Server setzen (tzky-infra: Projekte dort leiten /js/pa-* und /api/event hierher weiter und tragen
+# die echte IP ein). Von allen anderen wird er entfernt, sonst könnte jeder Besucher-IPs vortäuschen.
+# Ändert sich eine IP von tzky (tofu output in tzky-infra), hier nachziehen.
+(plausible_ip) {
+	@fremde_ip_angabe not remote_ip 78.18.5.216 2a01:4f8:1c1f:776a::/64
+	request_header @fremde_ip_angabe -X-Plausible-IP
+}
+
 hschaletzky.com {
 	import standard
 	import sicherheit
+	import plausible_ip
 	# Zählskript und Ereignisse von Plausible über die eigene Domain, so lädt der Browser nichts von Dritten
 	@plausible path /js/script.* /js/pa-* /api/event
 	handle @plausible {
@@ -58,6 +68,7 @@ monitor.hschaletzky.com {
 # Besucherstatistik (Plausible), Login nur für mich
 stats.hschaletzky.com {
 	import standard
+	import plausible_ip
 	reverse_proxy plausible:8000
 }
 
@@ -135,23 +146,6 @@ blog.hschaletzky.com {
 		reverse_proxy plausible:8000
 	}
 	reverse_proxy blog:80
-}
-
-# Fraktion Bräune, Repo fraktion_braeune (eigene Domain, Zone in tofu/dns-fraktion-braeune.tf)
-fraktion-braeune.de {
-	import standard
-	# Öffentlich seit 2026-11-30 (vorher Passwortschutz). Plausible wie bei hschaletzky.com über die eigene Domain
-	@plausible path /js/pa-* /api/event
-	handle @plausible {
-		reverse_proxy plausible:8000
-	}
-	handle {
-		reverse_proxy fraktion-braeune:80
-	}
-}
-
-www.fraktion-braeune.de {
-	redir https://fraktion-braeune.de{uri} permanent
 }
 
 # Preview pro Artikel-Branch: <slug>.preview.hschaletzky.com. deploy.sh legt je Preview eine Datei

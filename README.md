@@ -15,7 +15,6 @@ Alles, was bei Hetzner läuft, als Code: Server, Firewall und DNS mit OpenTofu, 
                     │    ├── monitor.hschaletzky.com                      → beszel:8090 (Server-Monitoring)   │
                     │    ├── stats.hschaletzky.com                        → plausible:8000 (+ /js, /api/event │
                     │    │                                                     über hschaletzky.com)            │
-                    │    ├── fraktion-braeune.de (+ www → Weiterleitung)  → fraktion-braeune:80               │
                     │    ├── <slug>.preview.hschaletzky.com               → /srv/previews/<slug> (Dateien)    │
                     │    └── pipeline.hschaletzky.com                     → hschaletzky-pipeline:3000         │
                     │                                                        └─ Netz "db" (intern) → postgres │
@@ -28,7 +27,6 @@ Alles, was bei Hetzner läuft, als Code: Server, Firewall und DNS mit OpenTofu, 
 | ------------------------------ | --------------------------------------------------------------------------------------------- |
 | `tofu/server.tf`               | Server, feste IPv4/IPv6, Cloud-Firewall (22, 80, 443 TCP/UDP), Admin-SSH-Key                  |
 | `tofu/dns.tf`                  | Zone `hschaletzky.com` inklusive Microsoft-365-Mail                                           |
-| `tofu/dns-fraktion-braeune.tf` | Zone `fraktion-braeune.de` (Spaßprojekt, Mail weiter bei Strato)                              |
 | `tofu/uptime.tf`               | Externe Erreichbarkeit: 7 Monitore bei UptimeRobot, Alarm per Pushover und E-Mail             |
 | `tofu/cloud-init.yaml`         | Einrichtung beim ersten Start: Updates, Docker, Benutzer, SSH-Härtung, fail2ban               |
 | `tofu/terraform.tfstate`       | State, mit AES-GCM verschlüsselt                                                              |

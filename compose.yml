@@ -49,14 +49,6 @@ services:
     networks: [web]
     mem_limit: 64m
 
-  # Fraktion Bräune (privates Spaßprojekt, Astro statisch), eigene Domain fraktion-braeune.de
-  fraktion-braeune:
-    <<: *statisch
-    image: ghcr.io/hannesschaletzky/fraktion_braeune:${FRAKTION_BRAEUNE_TAG:-latest}
-    restart: unless-stopped
-    networks: [web]
-    mem_limit: 64m
-
   tischlerei:
     <<: *statisch
     image: ghcr.io/hannesschaletzky/tischlerei-mustermann:${TISCHLEREI_TAG:-latest}
