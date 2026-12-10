@@ -176,7 +176,7 @@ und jeder Container sieht nur seine eigenen.
 
 Quelle der Wahrheit ist ein **eigener macOS-Schlüsselbund** nur für diese Infrastruktur
 (`~/Library/Keychains/hschaletzky-infra.keychain-db`, verwaltet mit `scripts/schluesselbund.sh`).
-Er hat ein eigenes Passwort und sperrt sich nach 5 Minuten ohne Zugriff und beim Ruhezustand; macOS
+Er hat ein eigenes Passwort und sperrt sich nach 15 Minuten ohne Zugriff und beim Ruhezustand; macOS
 fragt dann beim nächsten Zugriff nach dem Passwort. Der Anmelde-Schlüsselbund wäre dagegen offen,
 solange man angemeldet ist, und jedes Programm unter dem eigenen Nutzer könnte still mitlesen. Das
 Passwort des Schlüsselbunds und eine Kopie jedes Werts liegen im Passwortmanager; die Kopien legt

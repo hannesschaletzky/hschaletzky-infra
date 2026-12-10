@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Eigener macOS-Schlüsselbund für alle Infra-Secrets (Hetzner-Token, State-Passphrase, Datenbank-
-# Passwörter, age-Schlüssel). Er hat ein eigenes Passwort und sperrt sich nach 5 Minuten ohne Zugriff
+# Passwörter, age-Schlüssel). Er hat ein eigenes Passwort und sperrt sich nach 15 Minuten ohne Zugriff
 # und beim Ruhezustand. Der Anmelde-Schlüsselbund ist dagegen offen, solange man angemeldet ist: Jedes
 # Programm unter dem eigenen Nutzer könnte die Einträge dort ohne Rückfrage lesen.
 #
@@ -15,7 +15,7 @@
 # aus_schluesselbund und in_schluesselbund.
 
 SCHLUESSELBUND="${SCHLUESSELBUND:-$HOME/Library/Keychains/hschaletzky-infra.keychain-db}"
-SCHLUESSELBUND_SPERRE_SEKUNDEN=300
+SCHLUESSELBUND_SPERRE_SEKUNDEN=900
 _GESPERRT="Der Infra-Schlüsselbund blieb gesperrt: Im Fenster von macOS sein Passwort eingeben (nicht das Anmeldepasswort)."
 
 # _wert_lesen EINTRAG SCHLÜSSELBUND: gibt den Wert aus. Status 1, wenn es den Eintrag nicht gibt,
