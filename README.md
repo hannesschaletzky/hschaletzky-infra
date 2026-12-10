@@ -18,7 +18,7 @@ Alles, was bei Hetzner läuft, als Code: Server, Firewall und DNS mit OpenTofu, 
                     │    ├── stats.hschaletzky.com                        → plausible:8000 (+ /js, /api/event │
                     │    │                                                     über hschaletzky.com)            │
                     │    ├── fraktion-braeune.de (+ www → Weiterleitung)  → fraktion-braeune:80               │
-                    │    ├── beach.hschaletzky.com                        → beachvolleyball:80                │
+                    │    ├── beach.hschaletzky.com                        → beach-bilanz:80                   │
                     │    ├── <slug>.preview.hschaletzky.com               → /srv/previews/<slug> (Dateien)    │
                     │    └── pipeline.hschaletzky.com                     → hschaletzky-pipeline:3000         │
                     │                                                        └─ Netz "db" (intern) → postgres │
