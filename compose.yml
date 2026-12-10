@@ -292,7 +292,7 @@ services:
   # Konfiguration liest Plausible als Dateien aus /run/secrets (Dateiname = Variable).
   plausible:
     <<: *gehaertet
-    image: ghcr.io/plausible/community-edition:v3.2.1
+    image: ghcr.io/plausible/community-edition:v3.2.2
     restart: unless-stopped
     command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
     environment:
