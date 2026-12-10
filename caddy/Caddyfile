@@ -114,20 +114,6 @@ physio-musterfrau.hschaletzky.com {
 	reverse_proxy physio-musterfrau:80
 }
 
-quarantine.hschaletzky.com {
-	import standard
-	import sicherheit
-	import kleine_bodies
-	reverse_proxy quarantine:3000
-}
-
-focus.hschaletzky.com {
-	import standard
-	import sicherheit
-	import kleine_bodies
-	reverse_proxy focus:3000
-}
-
 # Bewerbungs-Pipeline (MCP-Server für claude.ai). Caddy schwärzt Authorization-Header in den Logs.
 pipeline.hschaletzky.com {
 	import standard
@@ -166,13 +152,6 @@ fraktion-braeune.de {
 
 www.fraktion-braeune.de {
 	redir https://fraktion-braeune.de{uri} permanent
-}
-
-# Beach-Bilanz, Repo beach-bilanz. noindex setzt der Container selbst (deploy/Caddyfile im Repo),
-# bis Einwilligungen für Fotos und Partnernamen geklärt sind. Kein Plausible.
-beach.hschaletzky.com {
-	import standard
-	reverse_proxy beach-bilanz:80
 }
 
 # Preview pro Artikel-Branch: <slug>.preview.hschaletzky.com. deploy.sh legt je Preview eine Datei

@@ -50,20 +50,6 @@ resource "hcloud_zone_rrset" "tischlerei_aaaa" {
   records = [{ value = local.ipv6, comment = "web" }]
 }
 
-resource "hcloud_zone_rrset" "beach_a" {
-  zone    = local.zone
-  name    = "beach"
-  type    = "A"
-  records = [{ value = local.ipv4, comment = "web" }]
-}
-
-resource "hcloud_zone_rrset" "beach_aaaa" {
-  zone    = local.zone
-  name    = "beach"
-  type    = "AAAA"
-  records = [{ value = local.ipv6, comment = "web" }]
-}
-
 resource "hcloud_zone_rrset" "tischlerei_maengel_a" {
   zone    = local.zone
   name    = "vorher.tischlerei-mustermann"
@@ -102,34 +88,6 @@ resource "hcloud_zone_rrset" "physio_musterfrau_a" {
 resource "hcloud_zone_rrset" "physio_musterfrau_aaaa" {
   zone    = local.zone
   name    = "physio-musterfrau"
-  type    = "AAAA"
-  records = [{ value = local.ipv6, comment = "web" }]
-}
-
-resource "hcloud_zone_rrset" "quarantine_a" {
-  zone    = local.zone
-  name    = "quarantine"
-  type    = "A"
-  records = [{ value = local.ipv4, comment = "web" }]
-}
-
-resource "hcloud_zone_rrset" "quarantine_aaaa" {
-  zone    = local.zone
-  name    = "quarantine"
-  type    = "AAAA"
-  records = [{ value = local.ipv6, comment = "web" }]
-}
-
-resource "hcloud_zone_rrset" "focus_a" {
-  zone    = local.zone
-  name    = "focus"
-  type    = "A"
-  records = [{ value = local.ipv4, comment = "web" }]
-}
-
-resource "hcloud_zone_rrset" "focus_aaaa" {
-  zone    = local.zone
-  name    = "focus"
   type    = "AAAA"
   records = [{ value = local.ipv6, comment = "web" }]
 }

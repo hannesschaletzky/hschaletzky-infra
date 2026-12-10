@@ -23,12 +23,9 @@ declare -A rechte=(
   [hschaletzky-blog]="deploy:blog"
   [hschaletzky-blog-preview]="preview:* preview-remove:*"
   [fraktion_braeune]="deploy:fraktion-braeune"
-  [beach-bilanz]="deploy:beach-bilanz"
   [tischlerei-mustermann]="deploy:tischlerei deploy:tischlerei-maengel"
   [sv-musterstadt]="deploy:sv-musterstadt"
   [physio-musterfrau]="deploy:physio-musterfrau"
-  [quarantine_list]="deploy:quarantine"
-  [focusgame]="deploy:focus"
   [hschaletzky-pipeline]="deploy:hschaletzky-pipeline"
   [hschaletzky-auth]="deploy:hschaletzky-auth"
 )
@@ -59,7 +56,7 @@ fi
 exec 9>/tmp/hschaletzky-deploy.lock
 flock -w 600 9
 
-erlaubt=(hschaletzky tischlerei tischlerei-maengel sv-musterstadt physio-musterfrau quarantine focus hschaletzky-pipeline hschaletzky-auth blog fraktion-braeune beach-bilanz)
+erlaubt=(hschaletzky tischlerei tischlerei-maengel sv-musterstadt physio-musterfrau hschaletzky-pipeline hschaletzky-auth blog fraktion-braeune)
 
 # Blog-Previews: statische Dateien unter previews/<slug>, je eine Caddy-Site unter caddy/previews/<slug>.caddy
 # (beides gitignored). Der Slug landet im Caddyfile und im Pfad, daher streng prüfen.

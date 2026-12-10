@@ -57,14 +57,6 @@ services:
     networks: [web]
     mem_limit: 64m
 
-  # Beach-Bilanz (privates Projekt, Astro statisch), beach.hschaletzky.com. Repo privat, Image public
-  beach-bilanz:
-    <<: *statisch
-    image: ghcr.io/hannesschaletzky/beach-bilanz:${BEACH_BILANZ_TAG:-latest}
-    restart: unless-stopped
-    networks: [web]
-    mem_limit: 64m
-
   tischlerei:
     <<: *statisch
     image: ghcr.io/hannesschaletzky/tischlerei-mustermann:${TISCHLEREI_TAG:-latest}
@@ -93,26 +85,6 @@ services:
     restart: unless-stopped
     networks: [web]
     mem_limit: 128m
-
-  # Einkaufsliste (Next.js), die SQLite-Datei liegt im Volume und überlebt neue Images
-  quarantine:
-    <<: *gehaertet
-    image: ghcr.io/hannesschaletzky/quarantine_list:${QUARANTINE_TAG:-latest}
-    restart: unless-stopped
-    volumes:
-      - quarantine_data:/data
-    networks: [web]
-    mem_limit: 256m
-
-  # Focus Game (Next.js), Spiele und Bestenliste in SQLite im Volume
-  focus:
-    <<: *gehaertet
-    image: ghcr.io/hannesschaletzky/focusgame:${FOCUS_TAG:-latest}
-    restart: unless-stopped
-    volumes:
-      - focus_data:/data
-    networks: [web]
-    mem_limit: 256m
 
   # Bewerbungs-Pipeline mit MCP-Server für claude.ai (Repo hschaletzky-pipeline).
   # Nur das App-Secret, die App-Rolle darf Daten lesen und schreiben, nichts sonst.
@@ -275,9 +247,8 @@ services:
       PLAUSIBLE_CLICKHOUSE: plausible-events
     secrets: [pipeline_db_backup, backup_ssh_key]
     volumes:
-      # Nicht read-only: SQLite im WAL-Modus braucht Schreibzugriff auf die -shm-Datei
-      - quarantine_data:/sources/quarantine
-      - focus_data:/sources/focus
+      # SQLite-Quellen kämen als <volume>:/sources/<name> dazu (nicht read-only: WAL braucht die -shm-Datei).
+      # quarantine und focus sind seit 2026-12-10 in tzky-infra.
       - backup_status:/status
     # Klartext-Kopien entstehen nur im RAM
     tmpfs: [/tmp]
@@ -439,8 +410,6 @@ volumes:
   caddy_data:
   caddy_config:
   caddy_logs:
-  quarantine_data:
-  focus_data:
   postgres_data:
   backup_status:
   auth_postgres_data:

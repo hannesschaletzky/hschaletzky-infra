@@ -3,7 +3,7 @@ FROM postgres:18.6-alpine3.24
 
 RUN apk add --no-cache bash age sqlite openssh-client \
  # uid 1000 wie die Apps (node): sqlite3 legt sonst root-eigene -wal/-shm-Dateien an,
- # an denen focus und quarantine scheitern würden. ssh braucht einen passwd-Eintrag.
+ # an denen SQLite-Apps scheitern würden. ssh braucht einen passwd-Eintrag.
  && adduser -D -u 1000 backup \
  # Vorlage für das Volume backup_status: ein neues Volume übernimmt den Eigentümer
  && install -d -o backup -g backup /status

@@ -11,14 +11,11 @@ Alles, was bei Hetzner läuft, als Code: Server, Firewall und DNS mit OpenTofu, 
                     │    ├── vorher.tischlerei-mustermann.hschaletzky.com → tischlerei-maengel:80 (ohne HSTS) │
                     │    ├── sv-musterstadt.hschaletzky.com               → sv-musterstadt:80                 │
                     │    ├── physio-musterfrau.hschaletzky.com            → physio-musterfrau:80              │
-                    │    ├── quarantine.hschaletzky.com                   → quarantine:3000 (SQLite-Volume)   │
-                    │    ├── focus.hschaletzky.com                        → focus:3000 (SQLite-Volume)        │
                     │    ├── blog.hschaletzky.com                         → blog:80                           │
                     │    ├── monitor.hschaletzky.com                      → beszel:8090 (Server-Monitoring)   │
                     │    ├── stats.hschaletzky.com                        → plausible:8000 (+ /js, /api/event │
                     │    │                                                     über hschaletzky.com)            │
                     │    ├── fraktion-braeune.de (+ www → Weiterleitung)  → fraktion-braeune:80               │
-                    │    ├── beach.hschaletzky.com                        → beach-bilanz:80                   │
                     │    ├── <slug>.preview.hschaletzky.com               → /srv/previews/<slug> (Dateien)    │
                     │    └── pipeline.hschaletzky.com                     → hschaletzky-pipeline:3000         │
                     │                                                        └─ Netz "db" (intern) → postgres │
@@ -266,7 +263,8 @@ Eigene Datenbank `auth-postgres` im internen Netz `auth-db`, Rollen wie bei der 
 Der Dienst `backup` ([backup/](backup/)) sichert täglich um 03:00 UTC:
 
 - die Pipeline-Datenbank (`pg_dump`, Custom-Format, mit der Rolle `pipeline_backup`)
-- die SQLite-Volumes von `quarantine` und `focus` (`sqlite3 .backup`, konsistent im laufenden Betrieb)
+- SQLite-Volumes, falls als `/sources/<name>` eingebunden (`sqlite3 .backup`, konsistent im laufenden Betrieb);
+  derzeit keine, quarantine und focus laufen seit 2026-12-10 in tzky-infra
 - Plausible: Konten und Einstellungen (`pg_dump` von `plausible-db`) und die Besuche (ClickHouse, pro
   Tabelle Schema, Daten im Format Native und Zeilenzahl, als tar). Zurückspielen: Plausible frisch starten
   (die Migrationen legen das Schema an), Tabellen leeren, Daten per `INSERT … FORMAT Native` laden;
