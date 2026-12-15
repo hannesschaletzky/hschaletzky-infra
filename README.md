@@ -317,3 +317,9 @@ Nach einem Server-Neuaufbau: Schritte 3–5.
 1. Dockerfile und `deploy.yml` in das neue Repo (Vorlage: `tischlerei-mustermann`), der letzte Schritt lautet `deploy <name>`
 2. Dienst in `compose.yml`, Domain in `caddy/Caddyfile`, Name in die Allowlist von `scripts/deploy.sh`
 3. DNS-Eintrag in `tofu/dns.tf`, `tofu/run.sh apply`, State committen, pushen, fertig
+
+## Offen
+
+- Alte Volumes `web_quarantine_data` und `web_focus_data` löschen (Rückfallebene nach dem Umzug
+  nach tzky-infra am 2026-12-10, ab ca. 2026-12-13 möglich, vorher Hannes fragen):
+  `docker volume rm web_quarantine_data web_focus_data`
