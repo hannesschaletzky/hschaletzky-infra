@@ -30,12 +30,12 @@
 	}
 }
 
-# Plausible nimmt die Besucher-IP aus X-Plausible-IP, vor allen anderen Headern. Den Header darf nur der
-# tzky-Server setzen (tzky-infra: Projekte dort leiten /js/pa-* und /api/event hierher weiter und tragen
-# die echte IP ein). Von allen anderen wird er entfernt, sonst könnte jeder Besucher-IPs vortäuschen.
-# Ändert sich eine IP von tzky (tofu output in tzky-infra), hier nachziehen.
+# Plausible nimmt die Besucher-IP aus X-Plausible-IP, vor allen anderen Headern. Den Header dürfen nur der
+# tzky-Server und der IT-Wart-Server setzen (tzky-infra, it-wart-infra: Projekte dort leiten /js/pa-* und
+# /api/event hierher weiter und tragen die echte IP ein). Von allen anderen wird er entfernt, sonst könnte
+# jeder Besucher-IPs vortäuschen. Ändert sich eine IP dort (tofu output im jeweiligen Repo), hier nachziehen.
 (plausible_ip) {
-	@fremde_ip_angabe not remote_ip 78.18.5.216 2a01:4f8:1c1f:776a::/64
+	@fremde_ip_angabe not remote_ip 78.18.5.216 2a01:4f8:1c1f:776a::/64 78.18.10.181 2a01:4f8:1c18:a0fc::/64
 	request_header @fremde_ip_angabe -X-Plausible-IP
 }
 
