@@ -7,10 +7,7 @@ Alles, was bei Hetzner läuft, als Code: Server, Firewall und DNS mit OpenTofu, 
  Internet ──443──▶  │  caddy  ── TLS, HTTP/3, HSTS, Logs (14 Tage)                                            │
                     │    ├── hschaletzky.com                              → hschaletzky:3000                  │
                     │    ├── www.hschaletzky.com                          → Weiterleitung auf hschaletzky.com │
-                    │    ├── tischlerei-mustermann.hschaletzky.com        → tischlerei:80                     │
-                    │    ├── vorher.tischlerei-mustermann.hschaletzky.com → tischlerei-maengel:80 (ohne HSTS) │
-                    │    ├── sv-musterstadt.hschaletzky.com               → sv-musterstadt:80                 │
-                    │    ├── physio-musterfrau.hschaletzky.com            → physio-musterfrau:80              │
+                    │    ├── tischlerei-mustermann, sv-musterstadt, …     → Weiterleitung auf *.it-wart.de    │
                     │    ├── blog.hschaletzky.com                         → blog:80                           │
                     │    ├── monitor.hschaletzky.com                      → beszel:8090 (Server-Monitoring)   │
                     │    ├── stats.hschaletzky.com                        → plausible:8000 (+ /js, /api/event │
@@ -143,10 +140,10 @@ Sobald der `hschaletzky`-Container läuft (`docker compose ps`), in `tofu/terraf
 ```sh
 # Status und Logs
 ssh hannes@<server> 'cd /opt/infra && docker compose ps'
-ssh hannes@<server> 'cd /opt/infra && docker compose logs -f --tail=100 tischlerei'
+ssh hannes@<server> 'cd /opt/infra && docker compose logs -f --tail=100 hschaletzky'
 
 # Rollback auf einen früheren Commit (jedes Image ist zusätzlich mit dem Git-SHA getaggt)
-ssh hannes@<server> 'cd /opt/infra && TISCHLEREI_TAG=<sha> docker compose up -d tischlerei'
+ssh hannes@<server> 'cd /opt/infra && HSCHALETZKY_TAG=<sha> docker compose up -d hschaletzky'
 ```
 
 ## Blog-Previews
@@ -314,7 +311,7 @@ Nach einem Server-Neuaufbau: Schritte 3–5.
 
 ## Neue Website hinzufügen
 
-1. Dockerfile und `deploy.yml` in das neue Repo (Vorlage: `tischlerei-mustermann`), der letzte Schritt lautet `deploy <name>`
+1. Dockerfile und `deploy.yml` in das neue Repo (Vorlage: `it-wart/tischlerei-mustermann`), der letzte Schritt lautet `deploy <name>`
 2. Dienst in `compose.yml`, Domain in `caddy/Caddyfile`, Name in die Allowlist von `scripts/deploy.sh`
 3. DNS-Eintrag in `tofu/dns.tf`, `tofu/run.sh apply`, State committen, pushen, fertig
 

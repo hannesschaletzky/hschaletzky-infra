@@ -68,53 +68,22 @@ www.hschaletzky.com {
 	redir https://hschaletzky.com{uri} permanent
 }
 
+# Musterseiten: seit 2026-12-26 auf dem IT-Wart-Server (Repo it-wart-infra). Die alten Adressen leiten weiter,
+# damit Links und der Beispielbericht des Website-Check-ups nicht ins Leere laufen.
 tischlerei-mustermann.hschaletzky.com {
-	import standard
-	# Erfundener Beispielbetrieb: aus der Google-Suche heraushalten, aber crawlbar lassen (sonst sieht Google
-	# das noindex nie). Kein nofollow: Links zu hschaletzky.com (Impressum, Demo-Leiste) sollen zählen.
-	header X-Robots-Tag "noindex"
-	@plausible path /js/pa-* /api/event
-	handle @plausible {
-		reverse_proxy plausible:8000
-	}
-	reverse_proxy tischlerei:80
+	redir https://tischlerei-mustermann.it-wart.de{uri} permanent
 }
 
-# Mängelfassung für den Beispielbericht des Website-Check-ups: bewusst ohne HSTS, sonst wie „standard“
 vorher.tischlerei-mustermann.hschaletzky.com {
-	encode zstd gzip
-	header -Server
-	log {
-		output file /var/log/caddy/access.log {
-			roll_size 20MiB
-			roll_keep_for 336h
-		}
-	}
-	reverse_proxy tischlerei-maengel:80
+	redir https://vorher.tischlerei-mustermann.it-wart.de{uri} permanent
 }
 
 sv-musterstadt.hschaletzky.com {
-	import standard
-	# Erfundener Beispielbetrieb: aus der Google-Suche heraushalten, aber crawlbar lassen (sonst sieht Google
-	# das noindex nie). Kein nofollow: Links zu hschaletzky.com (Impressum, Demo-Leiste) sollen zählen.
-	header X-Robots-Tag "noindex"
-	@plausible path /js/pa-* /api/event
-	handle @plausible {
-		reverse_proxy plausible:8000
-	}
-	reverse_proxy sv-musterstadt:80
+	redir https://sv-musterstadt.it-wart.de{uri} permanent
 }
 
 physio-musterfrau.hschaletzky.com {
-	import standard
-	# Erfundener Beispielbetrieb: aus der Google-Suche heraushalten, aber crawlbar lassen (sonst sieht Google
-	# das noindex nie). Kein nofollow: Links zu hschaletzky.com (Impressum, Demo-Leiste) sollen zählen.
-	header X-Robots-Tag "noindex"
-	@plausible path /js/pa-* /api/event
-	handle @plausible {
-		reverse_proxy plausible:8000
-	}
-	reverse_proxy physio-musterfrau:80
+	redir https://physio-musterfrau.it-wart.de{uri} permanent
 }
 
 # Bewerbungs-Pipeline (MCP-Server für claude.ai). Caddy schwärzt Authorization-Header in den Logs.

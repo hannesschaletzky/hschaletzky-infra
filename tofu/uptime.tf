@@ -20,9 +20,9 @@ locals {
   uptime_monitore = {
     "Website"              = "https://hschaletzky.com"
     "Blog"                 = "https://blog.hschaletzky.com"
-    "Beispiel Tischlerei"  = "https://tischlerei-mustermann.hschaletzky.com"
-    "Beispiel Sportverein" = "https://sv-musterstadt.hschaletzky.com"
-    "Beispiel Physio"      = "https://physio-musterfrau.hschaletzky.com"
+    "Beispiel Tischlerei"  = "https://tischlerei-mustermann.it-wart.de"
+    "Beispiel Sportverein" = "https://sv-musterstadt.it-wart.de"
+    "Beispiel Physio"      = "https://physio-musterfrau.it-wart.de"
     "Plausible"            = "https://stats.hschaletzky.com/api/health"
     "Beszel"               = "https://monitor.hschaletzky.com/api/health"
   }
