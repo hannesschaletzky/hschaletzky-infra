@@ -31,7 +31,7 @@
 }
 
 # Plausible nimmt die Besucher-IP aus X-Plausible-IP, vor allen anderen Headern. Den Header dürfen nur der
-# tzky-Server und der IT-Wart-Server setzen (tzky-infra, it-wart-infra: Projekte dort leiten /js/pa-* und
+# tzky-Server und der IT-Wart-Server setzen (tzky-infra, it-services-infra: Projekte dort leiten /js/pa-* und
 # /api/event hierher weiter und tragen die echte IP ein). Von allen anderen wird er entfernt, sonst könnte
 # jeder Besucher-IPs vortäuschen. Ändert sich eine IP dort (tofu output im jeweiligen Repo), hier nachziehen.
 (plausible_ip) {
@@ -68,7 +68,7 @@ www.hschaletzky.com {
 	redir https://hschaletzky.com{uri} permanent
 }
 
-# Musterseiten: seit 2026-12-26 auf dem IT-Wart-Server (Repo it-wart-infra). Die alten Adressen leiten weiter,
+# Musterseiten: seit 2026-12-26 auf dem IT-Wart-Server (Repo it-services-infra). Die alten Adressen leiten weiter,
 # damit Links und der Beispielbericht des Website-Check-ups nicht ins Leere laufen.
 tischlerei-mustermann.hschaletzky.com {
 	redir https://tischlerei-mustermann.it-wart.de{uri} permanent
