@@ -33,7 +33,7 @@ services:
 
   hschaletzky:
     <<: *gehaertet
-    image: ghcr.io/hannesschaletzky/hschaletzky:${HSCHALETZKY_TAG:-latest}
+    image: ghcr.io/hschaletzky/hschaletzky:${HSCHALETZKY_TAG:-latest}
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -44,7 +44,7 @@ services:
   # Blog (Astro, statisch). Das Repo ist privat, das Image enthält nur veröffentlichte Artikel und ist public.
   blog:
     <<: *statisch
-    image: ghcr.io/hannesschaletzky/hschaletzky-blog:${BLOG_TAG:-latest}
+    image: ghcr.io/hschaletzky/hschaletzky-blog:${BLOG_TAG:-latest}
     restart: unless-stopped
     networks: [web]
     mem_limit: 64m
@@ -53,7 +53,7 @@ services:
   # Nur das App-Secret, die App-Rolle darf Daten lesen und schreiben, nichts sonst.
   hschaletzky-pipeline:
     <<: *gehaertet
-    image: ghcr.io/hannesschaletzky/hschaletzky-pipeline:${PIPELINE_TAG:-latest}
+    image: ghcr.io/hschaletzky/hschaletzky-pipeline:${PIPELINE_TAG:-latest}
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -84,7 +84,7 @@ services:
   # (Profil "tools", damit "up" ihn nicht dauerhaft startet). Setzt auch das Passwort der App-Rolle.
   pipeline-migrate:
     <<: *gehaertet
-    image: ghcr.io/hannesschaletzky/hschaletzky-pipeline:${PIPELINE_TAG:-latest}
+    image: ghcr.io/hschaletzky/hschaletzky-pipeline:${PIPELINE_TAG:-latest}
     profiles: [tools]
     command: ["node", "dist/db/migrate.js"]
     environment:
@@ -124,7 +124,7 @@ services:
   # Login und Tokens für die MCP-Connectoren (Repo hschaletzky-auth, Better Auth). Eigene Datenbank.
   hschaletzky-auth:
     <<: *gehaertet
-    image: ghcr.io/hannesschaletzky/hschaletzky-auth:${AUTH_TAG:-latest}
+    image: ghcr.io/hschaletzky/hschaletzky-auth:${AUTH_TAG:-latest}
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -154,7 +154,7 @@ services:
   # Migrationen von hschaletzky-auth mit der Owner-Rolle, wie pipeline-migrate.
   auth-migrate:
     <<: *gehaertet
-    image: ghcr.io/hannesschaletzky/hschaletzky-auth:${AUTH_TAG:-latest}
+    image: ghcr.io/hschaletzky/hschaletzky-auth:${AUTH_TAG:-latest}
     profiles: [tools]
     command: ["node", "dist/db/migrate.js"]
     environment:

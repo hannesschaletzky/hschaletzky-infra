@@ -17,7 +17,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-OWNER=hannesschaletzky
+OWNER=hschaletzky
 . scripts/admin-ssh.sh
 KEYS=tofu/keys/deploy
 host="${SERVER:-$(tofu/run.sh output -raw ipv4)}"

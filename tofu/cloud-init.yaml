@@ -66,7 +66,7 @@ runcmd:
   - usermod -aG docker ${admin_user}
   - usermod -aG docker deploy
   # Dieses Repo als Arbeitsverzeichnis für Compose und deploy.sh
-  - git clone https://github.com/hannesschaletzky/hschaletzky-infra.git /opt/infra
+  - git clone https://github.com/hschaletzky/hschaletzky-infra.git /opt/infra
   - chown -R deploy:deploy /opt/infra
   - git config --system --add safe.directory /opt/infra
   - systemctl enable --now fail2ban
