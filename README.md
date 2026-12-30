@@ -34,6 +34,7 @@ Alles, was bei Hetzner läuft, als Code: Server, Firewall und DNS mit OpenTofu, 
 | `tofu/keys/deploy/`            | Öffentliche Deploy-Schlüssel, einer pro Repo (`<repo>.pub`)                                   |
 | `scripts/push-secrets.sh`      | Secrets aus dem Schlüsselbund nach `/opt/infra/secrets/` (per Admin-SSH)                      |
 | `scripts/admin-ssh.sh`         | Admin-SSH der lokalen Skripte über den Bitwarden-SSH-Agent                                    |
+| `scripts/marke.sh`             | Name, GitHub-Organisation, Bitwarden-Ordner und Präfixe dieses Repos. `schluesselbund.sh`, `deploy-keys.sh` und `admin-ssh.sh` sind in allen Infra-Repos gleich (prüfen: `ops-tools infra vergleich`) |
 | `previews/`                    | Blog-Previews pro Branch, nur auf dem Server (gitignored, angelegt von deploy.sh)             |
 
 ## Prinzip

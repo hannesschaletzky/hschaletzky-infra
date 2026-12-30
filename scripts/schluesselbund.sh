@@ -8,13 +8,16 @@
 #   scripts/schluesselbund.sh setzen <eintrag>  legt einen Wert an oder ersetzt ihn (fragt verdeckt danach), dann sichern
 #   scripts/schluesselbund.sh liste             zeigt die Namen der Einträge, keine Werte
 #   scripts/schluesselbund.sh sperren           sperrt sofort
-#   scripts/schluesselbund.sh sichern           kopiert alle Einträge nach Bitwarden (Ordner fl_hschaletzky)
+#   scripts/schluesselbund.sh sichern           kopiert alle Einträge nach Bitwarden (Ordner in marke.sh)
 #
 # Ist der Schlüsselbund gesperrt, fragt macOS beim nächsten Zugriff in einem Fenster nach dem Passwort.
 # Die anderen Skripte binden diese Datei ein (". scripts/schluesselbund.sh") und nutzen
 # aus_schluesselbund und in_schluesselbund.
 
-SCHLUESSELBUND="${SCHLUESSELBUND:-$HOME/Library/Keychains/hschaletzky-infra.keychain-db}"
+# Diese Datei ist in allen Infra-Repos gleich, alles Eigene steht in marke.sh. Prüfen: ops-tools infra vergleich
+# shellcheck source=scripts/marke.sh
+. "$(dirname "${BASH_SOURCE[0]}")/marke.sh"
+SCHLUESSELBUND="${SCHLUESSELBUND:-$HOME/Library/Keychains/${INFRA_NAME:?fehlt, siehe scripts/marke.sh}.keychain-db}"
 SCHLUESSELBUND_SPERRE_SEKUNDEN=900
 _GESPERRT="Der Infra-Schlüsselbund blieb gesperrt: Im Fenster von macOS sein Passwort eingeben (nicht das Anmeldepasswort)."
 
@@ -123,7 +126,7 @@ _namen() {
 # ist, ist der ganze Tresor offen. Am Ende wird bw wieder gesperrt.
 _sichern() {
   _schluesselbund_pruefen || exit 1
-  local ordner="${BW_ORDNER:-fl_hschaletzky}" status ordner_id eintraege eintrag wert id
+  local ordner="${BW_ORDNER:-$BITWARDEN_ORDNER}" status ordner_id eintraege eintrag wert id
   local neu=0 geaendert=0 gleich=0
   command -v bw >/dev/null && command -v jq >/dev/null || { echo "Es fehlen bw oder jq: brew install bitwarden-cli jq" >&2; exit 1; }
 
@@ -148,9 +151,9 @@ _sichern() {
     id="$(bw list items --folderid "$ordner_id" --search "$eintrag" </dev/null | jq -r --arg n "$eintrag" '[.[] | select(.name == $n)][0].id // empty')"
     # Der Wert geht immer über die Standardeingabe an jq, nie als Argument (Prozessliste)
     if [[ -z "$id" ]]; then
-      printf %s "$wert" | jq -Rs --slurpfile vorlage <(bw get template item </dev/null) --arg n "$eintrag" --arg o "$ordner_id" \
+      printf %s "$wert" | jq -Rs --slurpfile vorlage <(bw get template item </dev/null) --arg n "$eintrag" --arg o "$ordner_id" --arg i "$INFRA_NAME" \
         '$vorlage[0] + {type: 1, name: $n, folderId: $o, favorite: false, fields: [], secureNote: null, card: null, identity: null,
-          notes: "Kopie aus dem Infra-Schlüsselbund (hschaletzky-infra, scripts/schluesselbund.sh sichern).",
+          notes: "Kopie aus dem Infra-Schlüsselbund (\($i), scripts/schluesselbund.sh sichern).",
           login: {username: null, password: ., totp: null, uris: []}}' \
         | bw encode | bw create item >/dev/null
       echo "Neu: $eintrag"
@@ -169,11 +172,20 @@ _sichern() {
   echo "Fertig: $neu neu, $geaendert geändert, $gleich unverändert. Bitwarden ist wieder gesperrt."
 }
 
+# Beginnt der Eintrag mit einem der Präfixe aus marke.sh?
+_name_ueblich() {
+  local praefix
+  for praefix in "${EINTRAG_PRAEFIXE[@]}"; do
+    [[ "$1" != "$praefix"* ]] || return 0
+  done
+  return 1
+}
+
 _setzen() {
   [[ -n "${1:-}" ]] || { echo "Aufruf: scripts/schluesselbund.sh setzen <eintrag>" >&2; exit 1; }
   _schluesselbund_pruefen || exit 1
   local wert
-  [[ "$1" == hschaletzky-* ]] || echo "Hinweis: Einträge heißen sonst 'hschaletzky-<bereich>-<name>'. Abbrechen mit Strg+C."
+  _name_ueblich "$1" || echo "Hinweis: Einträge heißen sonst $EINTRAG_FORM. Abbrechen mit Strg+C."
 
   echo "Schritt 1 von 2: Infra-Schlüsselbund"
   echo "  Erscheint ein Fenster von macOS, will es das Passwort des Infra-Schlüsselbunds."

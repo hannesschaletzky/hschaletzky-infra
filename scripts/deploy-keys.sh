@@ -7,7 +7,7 @@
 #       tofu/keys/deploy/<name>.pub ab, überträgt authorized_keys auf den Server, testet den Schlüssel und
 #       setzt ihn als Secret DEPLOY_SSH_KEY im Repo (mit environment: im GitHub-Environment).
 #       <name> ist <repo> oder <repo>-<zweck>; so kann ein Repo mehrere Schlüssel mit getrennten Rechten haben
-#       (z. B. hschaletzky-blog/preview als Repo-Secret, hschaletzky-blog im Environment production).
+#       (z. B. <repo>/preview als Repo-Secret, <repo> im Environment production).
 #       Der private Schlüssel existiert danach nur noch in GitHub. Bei Verdacht einfach neu erzeugen.
 #
 #   scripts/deploy-keys.sh installieren
@@ -17,8 +17,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-OWNER=hschaletzky
+# Diese Datei ist in allen Infra-Repos gleich, alles Eigene steht in marke.sh. Prüfen: ops-tools infra vergleich
+. scripts/marke.sh
 . scripts/admin-ssh.sh
+OWNER="${GITHUB_ORG:?fehlt, siehe scripts/marke.sh}"
 KEYS=tofu/keys/deploy
 host="${SERVER:-$(tofu/run.sh output -raw ipv4)}"
 
@@ -61,7 +63,7 @@ case "${1:-}" in
     installieren
     ssh -n -i "$tmp/key" -o IdentitiesOnly=yes "deploy@$host" rechte
     gh secret set DEPLOY_SSH_KEY -R "$OWNER/$repo" ${env:+--env "$env"} < "$tmp/key"
-    echo "Fertig: $name. Ist der Schlüssel neu, Rechte in scripts/deploy.sh eintragen und DEPLOY_HOST/DEPLOY_KNOWN_HOSTS setzen (README)."
+    echo "Fertig: $name. Ist der Schlüssel neu, in scripts/deploy.sh die Rechte (rechte) und neue Dienste (erlaubt) eintragen und DEPLOY_HOST/DEPLOY_KNOWN_HOSTS setzen (README)."
     ;;
   installieren)
     installieren
